@@ -18,7 +18,7 @@ import "./App.css";
 function App() {
   return (
     <div>
-      <MyNavbar/>
+      <MyNavbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />

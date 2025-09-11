@@ -1,32 +1,21 @@
-import React, { useEffect, useState } from "react";
-import CardGroup from "react-bootstrap/CardGroup";
+import React from "react";
+import Container from "react-bootstrap/Container";
+import Nav from "react-bootstrap/Nav";
+import Navbar from "react-bootstrap/Navbar";
 
-import BookCard from "../components/Card";
-import { useFirebase } from "../context/Firebase";
-
-const HomePage = () => {
-  const firebase = useFirebase();
-
-  const [books, setBooks] = useState([]);
-
-  useEffect(() => {
-    firebase.listAllBooks().then((books) => setBooks(books.docs));
-  }, []);
-
+const MyNavbar = () => {
   return (
-    <div className="container mt-5">
-      <CardGroup>
-        {books.map((book) => (
-          <BookCard
-            link={`/book/view/${book.id}`}
-            key={book.id}
-            id={book.id}
-            {...book.data()}
-          />
-        ))}
-      </CardGroup>
-    </div>
+    <Navbar bg="dark" variant="dark">
+      <Container>
+        <Navbar.Brand href="#home">Navbar</Navbar.Brand>
+        <Nav className="me-auto">
+          <Nav.Link href="">Home</Nav.Link>
+          <Nav.Link href="/book/list">Add Listing</Nav.Link>
+          <Nav.Link href="/book/orders">Orders</Nav.Link>
+        </Nav>
+      </Container>
+    </Navbar>
   );
 };
 
-export default HomePage;
+export default MyNavbar;

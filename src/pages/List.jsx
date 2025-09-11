@@ -1,21 +1,69 @@
-import React from "react";
-import Container from "react-bootstrap/Container";
-import Nav from "react-bootstrap/Nav";
-import Navbar from "react-bootstrap/Navbar";
+import React, { useState } from "react";
+import Button from "react-bootstrap/Button";
+import Form from "react-bootstrap/Form";
 
-const MyNavbar = () => {
+import { useFirebase } from "../context/Firebase";
+
+const ListingPage = () => {
+  const firebase = useFirebase();
+
+  const [name, setName] = useState("");
+  const [isbnNumber, setIsbnNumber] = useState("");
+  const [price, setPrice] = useState("");
+  const [coverPic, setCoverPic] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    await firebase.handleCreateNewListing(name, isbnNumber, price, coverPic);
+  };
+
   return (
-    <Navbar bg="dark" variant="dark">
-      <Container>
-        <Navbar.Brand href="#home">Navbar</Navbar.Brand>
-        <Nav className="me-auto">
-          <Nav.Link href="">Home</Nav.Link>
-          <Nav.Link href="/book/list">Add Listing</Nav.Link>
-          <Nav.Link href="/book/orders">Orders</Nav.Link>
-        </Nav>
-      </Container>
-    </Navbar>
+    <div className="container mt-5">
+      <Form onSubmit={handleSubmit}>
+        <Form.Group className="mb-3" controlId="formBasicEmail">
+          <Form.Label>Enter Book Name</Form.Label>
+          <Form.Control
+            onChange={(e) => setName(e.target.value)}
+            value={name}
+            type="text"
+            placeholder="Book name"
+          />
+        </Form.Group>
+
+        <Form.Group className="mb-3" controlId="formBasicPassword">
+          <Form.Label>ISBN</Form.Label>
+          <Form.Control
+            onChange={(e) => setIsbnNumber(e.target.value)}
+            value={isbnNumber}
+            type="text"
+            placeholder="ISBN Number"
+          />
+        </Form.Group>
+
+        <Form.Group className="mb-3" controlId="formBasicPassword">
+          <Form.Label>Price</Form.Label>
+          <Form.Control
+            onChange={(e) => setPrice(e.target.value)}
+            value={price}
+            type="text"
+            placeholder="Enter Price"
+          />
+        </Form.Group>
+
+        <Form.Group className="mb-3" controlId="formBasicPassword">
+          <Form.Label>Cover Pic</Form.Label>
+          <Form.Control
+            onChange={(e) => setCoverPic(e.target.files[0])}
+            type="file"
+          />
+        </Form.Group>
+
+        <Button variant="primary" type="submit">
+          Create
+        </Button>
+      </Form>
+    </div>
   );
 };
 
-export default MyNavbar;
+export default ListingPage;
